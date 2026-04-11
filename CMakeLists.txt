@@ -21,7 +21,7 @@ add_executable(fiscal_projeto
 pico_generate_pio_header(fiscal_projeto ${CMAKE_CURRENT_LIST_DIR}/ws2812.pio)
 
 pico_set_program_name(fiscal_projeto "fiscal_projeto")
-pico_enable_stdio_uart(fiscal_projeto 0)
+pico_enable_stdio_uart(fiscal_projeto 1)
 pico_enable_stdio_usb(fiscal_projeto 1)
 
 # Bibliotecas do hardware
@@ -33,6 +33,7 @@ target_link_libraries(fiscal_projeto
     hardware_timer
     hardware_pio      # Essencial para a Matriz de LEDs 
     pico_cyw43_arch_none
+    pico_cyw43_arch_lwip_threadsafe_background
 )
 
 # Onde procurar os arquivos .h
